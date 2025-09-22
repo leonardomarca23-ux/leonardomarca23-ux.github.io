@@ -1,0 +1,108 @@
+<!DOCTYPE HTML>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>para ti</title>
+<style>
+body {
+    background: url('https://www.dropbox.com/scl/fi/fu33hoih9unxal11ttjgk/file_00000000e0a461f89a7126594e4f726c.png?rlkey=pi3j3m1x9p3yli51hxq825d0q&st=4ovxnzfn&dl=1') no-repeat center center fixed;
+    background-size: cover; /* Para que cubra toda la pantalla */
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    text-align: center;
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Títulos y botón */
+h1 { display: none; color: yellow; font-size: 3em; margin-top: 20px; }
+h2 { font-size: 3em; color: rgb(240,183,183); margin-top: 40px; }
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 1.2em;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background-color: yellow;
+}
+button:hover { background-color: red; color: hsl(204,93%,48%); }
+
+/* Imagen centrada que palpita */
+.flor {
+    width: 250px;
+    display: none;
+    margin: 50px auto;
+    animation: palpitar 1s infinite;
+}
+
+/* Animación de palpitar */
+@keyframes palpitar {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Pétalos cayendo */
+.petalo {
+    position: absolute;
+    top: -50px;
+    opacity: 0.9;
+    animation: caer linear forwards;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+@keyframes caer {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+<script>
+function mostrarFlores() {
+    document.querySelector("h1").style.display = "block";
+    document.querySelector(".flor").style.display = "block"; // Imagen centrada
+    document.querySelector("button").style.display = "none";
+    document.querySelector("h2").style.display = "none";
+}
+
+// Crear pétalos cayendo
+function crearPetalos() {
+    const petalo = document.createElement("div");
+    petalo.classList.add("petalo");
+    const flores = ["🌸", "🌼", "✨","🌻", "💮", "💐", "🦋"];
+    petalo.innerHTML = flores[Math.floor(Math.random() * flores.length)];
+    petalo.style.left = Math.random() * window.innerWidth + "px";
+    petalo.style.animationDuration = (5 + Math.random() * 5) + "s";
+    petalo.style.fontSize = (20 + Math.random() * 30) + "px";
+    document.body.appendChild(petalo);
+    setTimeout(() => petalo.remove(), 10000);
+}
+setInterval(crearPetalos, 200);
+</script>
+</head>
+<body>
+
+<!-- Música automática al entrar -->
+<audio id="miAudio" autoplay loop>
+  <source src="https://www.dropbox.com/scl/fi/12sf104s7r0x9wftvn3uw/AhaTok_right-here_bc81f349-e4c7-4202-a0de-9180fa0582d0.mp3?rlkey=1ginru6gvufwukzlycztt8mgy&st=n0xjooan&dl=1" type="audio/mpeg">
+  Tu navegador no soporta audio.
+</audio>
+
+<script>
+// Asegura que si el navegador bloquea autoplay, la música arranque al primer clic
+document.addEventListener("click", function() {
+    var audio = document.getElementById("miAudio");
+    if(audio.paused) audio.play();
+}, { once: true });
+</script>
+
+<h2>Espero te guste Noelia 😺</h2>
+<button onclick="mostrarFlores()">Click aquí</button>
+
+<h1>🦋🌻 Feliz dia para ti 🌻🦋</h1>
+
+<!-- Imagen centrada del girasol que palpite -->
+<img class="flor" src="https://floresmay.cl/wp-content/uploads/2024/02/lf934-1-8dbbb53c2e32ba8-c3779084-removebg-preview.png" alt="Girasol">
+
+</body>
+</html>
